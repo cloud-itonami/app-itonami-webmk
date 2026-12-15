@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-webmk
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.webmarketingproposal.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-webmk")
+  (:iri-base "https://itonami.cloud/ns/web-marketing-proposal#")
+
+  (class :web-marketing-proposal/MarketingProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
+    (:primary-key :web-marketing-proposal/proposalId)
+    (:required [:web-marketing-proposal/proposalId :web-marketing-proposal/title :web-marketing-proposal/strategySummary :web-marketing-proposal/copyDraft :web-marketing-proposal/scoreValue :web-marketing-proposal/budgetAmount :web-marketing-proposal/isDelivered :web-marketing-proposal/entityId])
+    (:invariant "A MarketingProposal must transition through draft → scored → delivered states in order; no state may be skipped.")
+    (:meaning "governs"))
+
+  (class :web-marketing-proposal/BusinessEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
+    (:primary-key :web-marketing-proposal/entityId)
+    (:required [:web-marketing-proposal/entityId :web-marketing-proposal/entityName :web-marketing-proposal/industryCode :web-marketing-proposal/websiteUrl :web-marketing-proposal/annualBudget :web-marketing-proposal/isActive :web-marketing-proposal/auditId])
+    (:invariant "A BusinessEntity must have a valid ISIC Rev.5 industryCode before a proposal can be created for it.")
+    (:meaning "constrains"))
+
+  (class :web-marketing-proposal/ProposalDelivery
+    (:extends [:kotoba/Resource])
+    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
+    (:primary-key :web-marketing-proposal/deliveryId)
+    (:required [:web-marketing-proposal/deliveryId :web-marketing-proposal/deliveryChannel :web-marketing-proposal/recipientAddress :web-marketing-proposal/deliveredAt :web-marketing-proposal/isSuccessful :web-marketing-proposal/proposalId])
+    (:invariant "Each ProposalDelivery must have a unique deliveryId; duplicate deliveries to the same recipient for the same proposal are rejected.")
+    (:meaning "invariant"))
+
+  (class :web-marketing-proposal/AuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
+    (:primary-key :web-marketing-proposal/auditId)
+    (:required [:web-marketing-proposal/auditId :web-marketing-proposal/actionName :web-marketing-proposal/actorDid :web-marketing-proposal/occurredAt :web-marketing-proposal/payloadHash :web-marketing-proposal/proposalId])
+    (:invariant "AuditEntry records are append-only; once written, no field may be modified or deleted.")
+    (:meaning "governs"))
+
+  (class :web-marketing-proposal/ProposalScore
+    (:extends [:kotoba/Resource])
+    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
+    (:primary-key :web-marketing-proposal/scoreId)
+    (:required [:web-marketing-proposal/scoreId :web-marketing-proposal/overallScore :web-marketing-proposal/relevanceScore :web-marketing-proposal/creativityScore :web-marketing-proposal/scoredAt :web-marketing-proposal/proposalId])
+    (:invariant "A MarketingProposal cannot be delivered unless its associated ProposalScore has an overallScore of at least 0.7.")
+    (:meaning "constrains"))
+
+  (relation :web-marketing-proposal/hasProposal
+    (:from :web-marketing-proposal/BusinessEntity)
+    (:to :web-marketing-proposal/MarketingProposal)
+    (:foreign-key :web-marketing-proposal/entityId))
+
+  (relation :web-marketing-proposal/hasDelivery
+    (:from :web-marketing-proposal/MarketingProposal)
+    (:to :web-marketing-proposal/ProposalDelivery)
+    (:foreign-key :web-marketing-proposal/proposalId))
+
+  (relation :web-marketing-proposal/hasScore
+    (:from :web-marketing-proposal/MarketingProposal)
+    (:to :web-marketing-proposal/ProposalScore)
+    (:foreign-key :web-marketing-proposal/proposalId))
+
+  (relation :web-marketing-proposal/hasAuditEntry
+    (:from :web-marketing-proposal/MarketingProposal)
+    (:to :web-marketing-proposal/AuditEntry)
+    (:foreign-key :web-marketing-proposal/proposalId))
+
+  (relation :web-marketing-proposal/auditedBy
+    (:from :web-marketing-proposal/AuditEntry)
+    (:to :web-marketing-proposal/BusinessEntity)
+    (:foreign-key :web-marketing-proposal/auditId))
+
+  (action :web-marketing-proposal/create-proposal
+    (:target :web-marketing-proposal/MarketingProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Drafts a new web-marketing proposal for a given business entity, generating strategy and copy."))
+
+  (action :web-marketing-proposal/deliver-proposal
+    (:target :web-marketing-proposal/ProposalDelivery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Delivers an existing proposal to the recipient via XRPC or email channel."))
+
+  (action :web-marketing-proposal/score-proposal
+    (:target :web-marketing-proposal/ProposalScore)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates and scores a marketing proposal for quality, relevance, and creativity."))
+
+  (action :web-marketing-proposal/register-business-entity
+    (:target :web-marketing-proposal/BusinessEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new business entity with industry classification and optional budget."))
+
+  (action :web-marketing-proposal/record-audit-entry
+    (:target :web-marketing-proposal/AuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit log entry for a state transition or action."))
+
+)

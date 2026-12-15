@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-webmk-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiWebmk",
+  "ontologySha256": "cf32897b6f54f3003c90ccddbb4de66a69674ce45436434ea4032cfe0467b7ce",
+  "ontologyMetadataSha256": "1dbc12b6459ec2de1f412e95a377b152bf6157c45cbd4698d4bc5e36644c08c3",
+  "sdkTreeSha256": "2cdf42be9991a5c4b04a7589b8458bf9e0f1ccd62a3f11fe1cc14dec3ef5fc16",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6528870dc3d58be7855db58e1b739efcb734843c3d84c0b07abb52f36241461e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e6c9eb864b3127d3959acf3be792719f4640d41338eac80f1442cb9605fe63c1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "37671f81a86efcbbf6e60fa44a30b1646059f6038f0904cb6a9ec5beb0c7563a"
+    },
+    {
+      "path": "sdk/ontology/actions/createProposal.ts",
+      "sha256": "c080039ee1ce63a84b7f4bee8ee27789d74b8ecf5aad67078ef22915c1f9300f"
+    },
+    {
+      "path": "sdk/ontology/actions/deliverProposal.ts",
+      "sha256": "deac13603010df7208f693fb3cc1abb8dde73f263c1228e991e24221e140f10c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "27575292342ef56701556e0087364af26c8f957687a1cfa9bc4e3d398bfddd6b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBusinessEntity.ts",
+      "sha256": "4e622adb373af5d80e94120dd83adeda83b5251fb0ffbb999026133212d256c5"
+    },
+    {
+      "path": "sdk/ontology/actions/scoreProposal.ts",
+      "sha256": "0f2bc9a141d8637a3c3279dfbb0c98bcca30fe2cf511ab5f8a6eb0cfc6a5c6f5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3039e0330a6952dba6ada04e97bee9fcea3fb09cbd8441df400dad3d4a8a3aaf"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "87008bf53e029dad1943a48c8780a635ad3286b946f2eebc09b863fb75595d14"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditEntry.ts",
+      "sha256": "948e4f21557f9fca4176518a91b58c9366d3b302e9aa9402ad91219e06a828da"
+    },
+    {
+      "path": "sdk/ontology/objects/BusinessEntity.ts",
+      "sha256": "a766945c01df9db902ad442cd379c60bf639979ea64900d54a77bcbe5771267f"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketingProposal.ts",
+      "sha256": "dbf3155a7de2bf7e46f0b76fc656276792bc91894958c07a0e174e8079a93933"
+    },
+    {
+      "path": "sdk/ontology/objects/ProposalDelivery.ts",
+      "sha256": "67f9f01de1e7dfff8a8bf4069ca17ebd42c4be99f246ac35d6387600dc77f0a2"
+    },
+    {
+      "path": "sdk/ontology/objects/ProposalScore.ts",
+      "sha256": "36a1c1eb6ca23029c9c231648c503c3a09785f109cdcf4eaa86084e7a1029c59"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

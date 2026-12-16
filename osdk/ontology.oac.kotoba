@@ -2,107 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.webmarketingproposal.ontology
+(ontology cloud.itonami.webmkwebmarketingproposal.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-webmk")
-  (:iri-base "https://itonami.cloud/ns/web-marketing-proposal#")
+  (:iri-base "https://itonami.cloud/ns/webmk-web-marketing-proposal#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :web-marketing-proposal/MarketingProposal
+  (class :webmk-web-marketing-proposal/BusinessEntity
     (:extends [:kotoba/Resource])
-    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
-    (:primary-key :web-marketing-proposal/proposalId)
-    (:required [:web-marketing-proposal/proposalId :web-marketing-proposal/title :web-marketing-proposal/strategySummary :web-marketing-proposal/copyDraft :web-marketing-proposal/scoreValue :web-marketing-proposal/budgetAmount :web-marketing-proposal/isDelivered :web-marketing-proposal/entityId])
-    (:invariant "A MarketingProposal must transition through draft → scored → delivered states in order; no state may be skipped.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :webmk-web-marketing-proposal/entityId)
+    (:required [:webmk-web-marketing-proposal/entityId :webmk-web-marketing-proposal/entityName :webmk-web-marketing-proposal/industryCode :webmk-web-marketing-proposal/websiteUrl :webmk-web-marketing-proposal/budgetAmount :webmk-web-marketing-proposal/registrationTimestamp])
+    (:invariant "A MarketingProposal must transition through draft → scored → delivered states in strict order; no state may be skipped.")
+    (:meaning "governance"))
 
-  (class :web-marketing-proposal/BusinessEntity
+  (class :webmk-web-marketing-proposal/MarketingProposal
     (:extends [:kotoba/Resource])
-    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
-    (:primary-key :web-marketing-proposal/entityId)
-    (:required [:web-marketing-proposal/entityId :web-marketing-proposal/entityName :web-marketing-proposal/industryCode :web-marketing-proposal/websiteUrl :web-marketing-proposal/annualBudget :web-marketing-proposal/isActive :web-marketing-proposal/auditId])
-    (:invariant "A BusinessEntity must have a valid ISIC Rev.5 industryCode before a proposal can be created for it.")
-    (:meaning "constrains"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :webmk-web-marketing-proposal/proposalId)
+    (:required [:webmk-web-marketing-proposal/proposalId :webmk-web-marketing-proposal/strategyText :webmk-web-marketing-proposal/copyText :webmk-web-marketing-proposal/draftTimestamp :webmk-web-marketing-proposal/isDelivered :webmk-web-marketing-proposal/entityId])
+    (:invariant "ProposalDelivery.egressPermitted must be true before any delivery action executes, per ADR-2608130100.")
+    (:meaning "security"))
 
-  (class :web-marketing-proposal/ProposalDelivery
+  (class :webmk-web-marketing-proposal/ProposalScore
     (:extends [:kotoba/Resource])
-    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
-    (:primary-key :web-marketing-proposal/deliveryId)
-    (:required [:web-marketing-proposal/deliveryId :web-marketing-proposal/deliveryChannel :web-marketing-proposal/recipientAddress :web-marketing-proposal/deliveredAt :web-marketing-proposal/isSuccessful :web-marketing-proposal/proposalId])
-    (:invariant "Each ProposalDelivery must have a unique deliveryId; duplicate deliveries to the same recipient for the same proposal are rejected.")
-    (:meaning "invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :webmk-web-marketing-proposal/scoreId)
+    (:required [:webmk-web-marketing-proposal/scoreId :webmk-web-marketing-proposal/compositeScore :webmk-web-marketing-proposal/relevanceScore :webmk-web-marketing-proposal/feasibilityScore :webmk-web-marketing-proposal/scoreTimestamp :webmk-web-marketing-proposal/proposalId])
+    (:invariant "MarketingProposal.validationDigest must match the SHA-256 digest computed at VALIDATE_ONLY admission before VALIDATE_AND_EXECUTE is allowed.")
+    (:meaning "integrity"))
 
-  (class :web-marketing-proposal/AuditEntry
+  (class :webmk-web-marketing-proposal/ProposalDelivery
     (:extends [:kotoba/Resource])
-    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
-    (:primary-key :web-marketing-proposal/auditId)
-    (:required [:web-marketing-proposal/auditId :web-marketing-proposal/actionName :web-marketing-proposal/actorDid :web-marketing-proposal/occurredAt :web-marketing-proposal/payloadHash :web-marketing-proposal/proposalId])
-    (:invariant "AuditEntry records are append-only; once written, no field may be modified or deleted.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :webmk-web-marketing-proposal/deliveryId)
+    (:required [:webmk-web-marketing-proposal/deliveryId :webmk-web-marketing-proposal/deliveryTimestamp :webmk-web-marketing-proposal/targetEndpoint :webmk-web-marketing-proposal/deliveryStatus :webmk-web-marketing-proposal/proposalId])
+    (:invariant "AuditEntry records are append-only; once written, no property may be modified or deleted.")
+    (:meaning "governance"))
 
-  (class :web-marketing-proposal/ProposalScore
+  (class :webmk-web-marketing-proposal/AuditEntry
     (:extends [:kotoba/Resource])
-    (:implements [:web-marketing-proposal/DomainGovernedArtifact])
-    (:primary-key :web-marketing-proposal/scoreId)
-    (:required [:web-marketing-proposal/scoreId :web-marketing-proposal/overallScore :web-marketing-proposal/relevanceScore :web-marketing-proposal/creativityScore :web-marketing-proposal/scoredAt :web-marketing-proposal/proposalId])
-    (:invariant "A MarketingProposal cannot be delivered unless its associated ProposalScore has an overallScore of at least 0.7.")
-    (:meaning "constrains"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :webmk-web-marketing-proposal/auditId)
+    (:required [:webmk-web-marketing-proposal/auditId :webmk-web-marketing-proposal/actionName :webmk-web-marketing-proposal/actorDid :webmk-web-marketing-proposal/entryTimestamp :webmk-web-marketing-proposal/isApproved :webmk-web-marketing-proposal/proposalId :webmk-web-marketing-proposal/entityId])
+    (:invariant "A BusinessEntity may have zero or more MarketingProposals, but each MarketingProposal must be linked to exactly one BusinessEntity.")
+    (:meaning "domain"))
 
-  (relation :web-marketing-proposal/hasProposal
-    (:from :web-marketing-proposal/BusinessEntity)
-    (:to :web-marketing-proposal/MarketingProposal)
-    (:foreign-key :web-marketing-proposal/entityId))
+  (relation :webmk-web-marketing-proposal/entityProposals
+    (:from :webmk-web-marketing-proposal/BusinessEntity)
+    (:to :webmk-web-marketing-proposal/MarketingProposal)
+    (:foreign-key :webmk-web-marketing-proposal/entityId))
 
-  (relation :web-marketing-proposal/hasDelivery
-    (:from :web-marketing-proposal/MarketingProposal)
-    (:to :web-marketing-proposal/ProposalDelivery)
-    (:foreign-key :web-marketing-proposal/proposalId))
+  (relation :webmk-web-marketing-proposal/proposalScores
+    (:from :webmk-web-marketing-proposal/MarketingProposal)
+    (:to :webmk-web-marketing-proposal/ProposalScore)
+    (:foreign-key :webmk-web-marketing-proposal/proposalId))
 
-  (relation :web-marketing-proposal/hasScore
-    (:from :web-marketing-proposal/MarketingProposal)
-    (:to :web-marketing-proposal/ProposalScore)
-    (:foreign-key :web-marketing-proposal/proposalId))
+  (relation :webmk-web-marketing-proposal/proposalDeliveries
+    (:from :webmk-web-marketing-proposal/MarketingProposal)
+    (:to :webmk-web-marketing-proposal/ProposalDelivery)
+    (:foreign-key :webmk-web-marketing-proposal/proposalId))
 
-  (relation :web-marketing-proposal/hasAuditEntry
-    (:from :web-marketing-proposal/MarketingProposal)
-    (:to :web-marketing-proposal/AuditEntry)
-    (:foreign-key :web-marketing-proposal/proposalId))
+  (relation :webmk-web-marketing-proposal/proposalAuditEntries
+    (:from :webmk-web-marketing-proposal/MarketingProposal)
+    (:to :webmk-web-marketing-proposal/AuditEntry)
+    (:foreign-key :webmk-web-marketing-proposal/proposalId))
 
-  (relation :web-marketing-proposal/auditedBy
-    (:from :web-marketing-proposal/AuditEntry)
-    (:to :web-marketing-proposal/BusinessEntity)
-    (:foreign-key :web-marketing-proposal/auditId))
+  (relation :webmk-web-marketing-proposal/entityAuditEntries
+    (:from :webmk-web-marketing-proposal/BusinessEntity)
+    (:to :webmk-web-marketing-proposal/AuditEntry)
+    (:foreign-key :webmk-web-marketing-proposal/entityId))
 
-  (action :web-marketing-proposal/create-proposal
-    (:target :web-marketing-proposal/MarketingProposal)
+  (cross-relation :webmk-web-marketing-proposal/webmkWebMarketingProposalToRepositoryAnchor
+    (:from :webmk-web-marketing-proposal/BusinessEntity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :webmk-web-marketing-proposal/repositoryAnchorId))
+
+  (cross-relation :webmk-web-marketing-proposal/webmkWebMarketingProposalToCanonicalParent
+    (:from :webmk-web-marketing-proposal/BusinessEntity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :webmk-web-marketing-proposal/canonicalTargetId))
+
+  (action :webmk-web-marketing-proposal/register-business-entity
+    (:target :webmk-web-marketing-proposal/BusinessEntity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Drafts a new web-marketing proposal for a given business entity, generating strategy and copy."))
+    (:meaning "Registers a new business entity with industry code and optional budget for proposal drafting."))
 
-  (action :web-marketing-proposal/deliver-proposal
-    (:target :web-marketing-proposal/ProposalDelivery)
+  (action :webmk-web-marketing-proposal/create-proposal
+    (:target :webmk-web-marketing-proposal/MarketingProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Delivers an existing proposal to the recipient via XRPC or email channel."))
+    (:meaning "Drafts a web-marketing proposal for a registered business entity including strategy and copy."))
 
-  (action :web-marketing-proposal/score-proposal
-    (:target :web-marketing-proposal/ProposalScore)
+  (action :webmk-web-marketing-proposal/score-proposal
+    (:target :webmk-web-marketing-proposal/ProposalScore)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Evaluates and scores a marketing proposal for quality, relevance, and creativity."))
+    (:meaning "Computes a composite quality score for a marketing proposal draft."))
 
-  (action :web-marketing-proposal/register-business-entity
-    (:target :web-marketing-proposal/BusinessEntity)
+  (action :webmk-web-marketing-proposal/deliver-proposal
+    (:target :webmk-web-marketing-proposal/ProposalDelivery)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new business entity with industry classification and optional budget."))
+    (:meaning "Initiates delivery of a scored proposal via XRPC to the target endpoint."))
 
-  (action :web-marketing-proposal/record-audit-entry
-    (:target :web-marketing-proposal/AuditEntry)
+  (action :webmk-web-marketing-proposal/record-audit-entry
+    (:target :webmk-web-marketing-proposal/AuditEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends an immutable audit log entry for a state transition or action."))
+    (:meaning "Appends an immutable audit entry recording a governance action on a proposal or entity."))
 
 )

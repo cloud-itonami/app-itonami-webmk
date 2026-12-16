@@ -29,6 +29,12 @@ export namespace recordAuditEntry {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -40,6 +46,18 @@ export namespace recordAuditEntry {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    entryTimestamp: {
+      displayName: 'EntryTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,20 +71,26 @@ export namespace recordAuditEntry {
       nullable: false;
       type: 'string';
     };
-    occurredAt: {
-      displayName: 'OccurredAt';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'boolean';
     };
-    payloadHash: {
-      displayName: 'PayloadHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
     proposalId: {
       displayName: 'ProposalId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,7 +110,7 @@ export namespace recordAuditEntry {
   };
 
   /**
-   * Appends an immutable audit log entry for a state transition or action.
+   * Appends an immutable audit entry recording a governance action on a proposal or entity.
    */
   export interface Params {
     readonly actionName: ActionParam.PrimitiveType<'string'>;
@@ -95,19 +119,27 @@ export namespace recordAuditEntry {
 
     readonly auditId: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly entryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly payloadHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordAuditEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an immutable audit log entry for a state transition or action.
+     * Appends an immutable audit entry recording a governance action on a proposal or entity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAuditEntry.Params,
@@ -132,7 +164,7 @@ export namespace recordAuditEntry {
 }
 
 /**
- * Appends an immutable audit log entry for a state transition or action.
+ * Appends an immutable audit entry recording a governance action on a proposal or entity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -141,20 +173,24 @@ export namespace recordAuditEntry {
  * @param {ActionParam.PrimitiveType<"string">} actionName
  * @param {ActionParam.PrimitiveType<"string">} actorDid
  * @param {ActionParam.PrimitiveType<"string">} auditId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} entryTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"string">} [payloadHash]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [proposalId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAuditEntry extends ActionDefinition<recordAuditEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAuditEntry';
-    description: 'Appends an immutable audit log entry for a state transition or action.';
+    description: 'Appends an immutable audit entry recording a governance action on a proposal or entity.';
     displayName: 'Record Audit Entry';
     modifiedEntities: {
       AuditEntry: {

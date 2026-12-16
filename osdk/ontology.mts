@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,54 +34,122 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-webmk under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objBusinessEntity = defineObject({
+  apiName: "BusinessEntity",
+  displayName: "Business Entity",
+  pluralDisplayName: "Business Entitys",
+  description: "A registered business entity for which web-marketing proposals are drafted.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    entityName: str(),
+    industryCode: str(),
+    websiteUrl: str(),
+    budgetAmount: dbl(),
+    registrationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objMarketingProposal = defineObject({
   apiName: "MarketingProposal",
@@ -90,90 +161,18 @@ export const objMarketingProposal = defineObject({
   implementsInterfaces: interfaceMapping,
   properties: {
     proposalId: str(),
-    title: str(),
-    strategySummary: str(),
-    copyDraft: str(),
-    scoreValue: dbl(),
-    budgetAmount: dbl(),
+    strategyText: str(),
+    copyText: str(),
+    draftTimestamp: ts(),
     isDelivered: bool(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBusinessEntity = defineObject({
-  apiName: "BusinessEntity",
-  displayName: "Business Entity",
-  pluralDisplayName: "Business Entitys",
-  description: "The business for which a marketing proposal is drafted.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    entityName: str(),
-    industryCode: str(),
-    websiteUrl: str(),
-    annualBudget: dbl(),
-    isActive: bool(),
-    auditId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProposalDelivery = defineObject({
-  apiName: "ProposalDelivery",
-  displayName: "Proposal Delivery",
-  pluralDisplayName: "Proposal Deliverys",
-  description: "A record of a proposal being delivered via XRPC or email.",
-  primaryKeyPropertyApiName: "deliveryId",
-  titlePropertyApiName: "deliveryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    deliveryId: str(),
-    deliveryChannel: str(),
-    recipientAddress: str(),
-    deliveredAt: ts(),
-    isSuccessful: bool(),
-    proposalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAuditEntry = defineObject({
-  apiName: "AuditEntry",
-  displayName: "Audit Entry",
-  pluralDisplayName: "Audit Entrys",
-  description: "An immutable audit log entry recording state transitions and actions.",
-  primaryKeyPropertyApiName: "auditId",
-  titlePropertyApiName: "auditId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    auditId: str(),
-    actionName: str(),
-    actorDid: str(),
-    occurredAt: ts(),
-    payloadHash: str(),
-    proposalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,28 +182,85 @@ export const objProposalScore = defineObject({
   apiName: "ProposalScore",
   displayName: "Proposal Score",
   pluralDisplayName: "Proposal Scores",
-  description: "A scoring result attached to a marketing proposal evaluating quality and fit.",
+  description: "A scored evaluation of a marketing proposal draft.",
   primaryKeyPropertyApiName: "scoreId",
   titlePropertyApiName: "scoreId",
   implementsInterfaces: interfaceMapping,
   properties: {
     scoreId: str(),
-    overallScore: dbl(),
+    compositeScore: dbl(),
     relevanceScore: dbl(),
-    creativityScore: dbl(),
-    scoredAt: ts(),
+    feasibilityScore: dbl(),
+    scoreTimestamp: ts(),
     proposalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkHasProposal = defineLink({
-  apiName: "hasProposal",
+export const objProposalDelivery = defineObject({
+  apiName: "ProposalDelivery",
+  displayName: "Proposal Delivery",
+  pluralDisplayName: "Proposal Deliverys",
+  description: "A record of a proposal being delivered via XRPC to the target endpoint.",
+  primaryKeyPropertyApiName: "deliveryId",
+  titlePropertyApiName: "deliveryId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    deliveryId: str(),
+    deliveryTimestamp: ts(),
+    targetEndpoint: str(),
+    deliveryStatus: str(),
+    proposalId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAuditEntry = defineObject({
+  apiName: "AuditEntry",
+  displayName: "Audit Entry",
+  pluralDisplayName: "Audit Entrys",
+  description: "An immutable audit log entry recording governance actions on proposals.",
+  primaryKeyPropertyApiName: "auditId",
+  titlePropertyApiName: "auditId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    auditId: str(),
+    actionName: str(),
+    actorDid: str(),
+    entryTimestamp: ts(),
+    isApproved: bool(),
+    proposalId: str(),
+    entityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkEntityProposals = defineLink({
+  apiName: "entityProposals",
   one: {
     object: objBusinessEntity,
     metadata: {
@@ -226,31 +282,8 @@ export const linkHasProposal = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasDelivery = defineLink({
-  apiName: "hasDelivery",
-  one: {
-    object: objMarketingProposal,
-    metadata: {
-      apiName: "deliveries",
-      displayName: "deliveries",
-      pluralDisplayName: "deliveries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objProposalDelivery,
-    metadata: {
-      apiName: "proposal",
-      displayName: "proposal",
-      pluralDisplayName: "proposal",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "proposalId",
-});
-
-export const linkHasScore = defineLink({
-  apiName: "hasScore",
+export const linkProposalScores = defineLink({
+  apiName: "proposalScores",
   one: {
     object: objMarketingProposal,
     metadata: {
@@ -272,8 +305,31 @@ export const linkHasScore = defineLink({
   manyForeignKeyProperty: "proposalId",
 });
 
-export const linkHasAuditEntry = defineLink({
-  apiName: "hasAuditEntry",
+export const linkProposalDeliveries = defineLink({
+  apiName: "proposalDeliveries",
+  one: {
+    object: objMarketingProposal,
+    metadata: {
+      apiName: "deliveries",
+      displayName: "deliveries",
+      pluralDisplayName: "deliveries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProposalDelivery,
+    metadata: {
+      apiName: "proposal",
+      displayName: "proposal",
+      pluralDisplayName: "proposal",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "proposalId",
+});
+
+export const linkProposalAuditEntries = defineLink({
+  apiName: "proposalAuditEntries",
   one: {
     object: objMarketingProposal,
     metadata: {
@@ -295,91 +351,80 @@ export const linkHasAuditEntry = defineLink({
   manyForeignKeyProperty: "proposalId",
 });
 
-export const linkAuditedBy = defineLink({
-  apiName: "auditedBy",
+export const linkEntityAuditEntries = defineLink({
+  apiName: "entityAuditEntries",
   one: {
+    object: objBusinessEntity,
+    metadata: {
+      apiName: "auditEntries",
+      displayName: "auditEntries",
+      pluralDisplayName: "auditEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objAuditEntry,
     metadata: {
-      apiName: "auditedEntities",
-      displayName: "auditedEntities",
-      pluralDisplayName: "auditedEntities",
+      apiName: "businessEntity",
+      displayName: "businessEntity",
+      pluralDisplayName: "businessEntity",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "webmkWebMarketingProposalToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "webmkWebMarketingProposalGovernedRecords",
+      displayName: "webmkWebMarketingProposalGovernedRecords",
+      pluralDisplayName: "webmkWebMarketingProposalGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBusinessEntity,
     metadata: {
-      apiName: "auditEntry",
-      displayName: "auditEntry",
-      pluralDisplayName: "auditEntry",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "auditId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionCreateProposal = defineCreateObjectAction({
-  objectType: objMarketingProposal,
-  apiName: "create-proposal",
-  displayName: "Create Proposal",
-  description: "Drafts a new web-marketing proposal for a given business entity, generating strategy and copy.",
-  status: "active",
-  parameterConfiguration: {
-    proposalId: reqStr(),
-    title: reqStr(),
-    strategySummary: reqStr(),
-    copyDraft: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "webmkWebMarketingProposalToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "webmkWebMarketingProposalDomainItems",
+      displayName: "webmkWebMarketingProposalDomainItems",
+      pluralDisplayName: "webmkWebMarketingProposalDomainItems",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const actionDeliverProposal = defineCreateObjectAction({
-  objectType: objProposalDelivery,
-  apiName: "deliver-proposal",
-  displayName: "Deliver Proposal",
-  description: "Delivers an existing proposal to the recipient via XRPC or email channel.",
-  status: "active",
-  parameterConfiguration: {
-    deliveryId: reqStr(),
-    deliveryChannel: reqStr(),
-    recipientAddress: reqStr(),
-    deliveredAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+  toMany: {
+    object: objBusinessEntity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const actionScoreProposal = defineCreateObjectAction({
-  objectType: objProposalScore,
-  apiName: "score-proposal",
-  displayName: "Score Proposal",
-  description: "Evaluates and scores a marketing proposal for quality, relevance, and creativity.",
-  status: "active",
-  parameterConfiguration: {
-    scoreId: reqStr(),
-    overallScore: reqDbl(),
-    relevanceScore: reqDbl(),
-    creativityScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterBusinessEntity = defineCreateObjectAction({
   objectType: objBusinessEntity,
   apiName: "register-business-entity",
   displayName: "Register Business Entity",
-  description: "Registers a new business entity with industry classification and optional budget.",
+  description: "Registers a new business entity with industry code and optional budget for proposal drafting.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -394,17 +439,74 @@ export const actionRegisterBusinessEntity = defineCreateObjectAction({
   },
 });
 
+export const actionCreateProposal = defineCreateObjectAction({
+  objectType: objMarketingProposal,
+  apiName: "create-proposal",
+  displayName: "Create Proposal",
+  description: "Drafts a web-marketing proposal for a registered business entity including strategy and copy.",
+  status: "active",
+  parameterConfiguration: {
+    proposalId: reqStr(),
+    strategyText: reqStr(),
+    copyText: reqStr(),
+    draftTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionScoreProposal = defineCreateObjectAction({
+  objectType: objProposalScore,
+  apiName: "score-proposal",
+  displayName: "Score Proposal",
+  description: "Computes a composite quality score for a marketing proposal draft.",
+  status: "active",
+  parameterConfiguration: {
+    scoreId: reqStr(),
+    compositeScore: reqDbl(),
+    relevanceScore: reqDbl(),
+    feasibilityScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeliverProposal = defineCreateObjectAction({
+  objectType: objProposalDelivery,
+  apiName: "deliver-proposal",
+  displayName: "Deliver Proposal",
+  description: "Initiates delivery of a scored proposal via XRPC to the target endpoint.",
+  status: "active",
+  parameterConfiguration: {
+    deliveryId: reqStr(),
+    deliveryTimestamp: reqTs(),
+    targetEndpoint: reqStr(),
+    deliveryStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionRecordAuditEntry = defineCreateObjectAction({
   objectType: objAuditEntry,
   apiName: "record-audit-entry",
   displayName: "Record Audit Entry",
-  description: "Appends an immutable audit log entry for a state transition or action.",
+  description: "Appends an immutable audit entry recording a governance action on a proposal or entity.",
   status: "active",
   parameterConfiguration: {
     auditId: reqStr(),
     actionName: reqStr(),
     actorDid: reqStr(),
-    occurredAt: reqTs(),
+    entryTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

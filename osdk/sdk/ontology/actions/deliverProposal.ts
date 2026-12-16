@@ -11,29 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deliverProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deliveredAt: {
-      displayName: 'DeliveredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deliveryChannel: {
-      displayName: 'DeliveryChannel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     deliveryId: {
       displayName: 'DeliveryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    deliveryStatus: {
+      displayName: 'DeliveryStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    deliveryTimestamp: {
+      displayName: 'DeliveryTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +59,11 @@ export namespace deliverProposal {
       nullable: false;
       type: 'string';
     };
-    isSuccessful: {
-      displayName: 'IsSuccessful';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     proposalId: {
       displayName: 'ProposalId';
@@ -65,8 +71,14 @@ export namespace deliverProposal {
       nullable: true;
       type: 'string';
     };
-    recipientAddress: {
-      displayName: 'RecipientAddress';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetEndpoint: {
+      displayName: 'TargetEndpoint';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,16 +98,18 @@ export namespace deliverProposal {
   };
 
   /**
-   * Delivers an existing proposal to the recipient via XRPC or email channel.
+   * Initiates delivery of a scored proposal via XRPC to the target endpoint.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deliveredAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly deliveryChannel: ActionParam.PrimitiveType<'string'>;
-
     readonly deliveryId: ActionParam.PrimitiveType<'string'>;
+
+    readonly deliveryStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly deliveryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +117,13 @@ export namespace deliverProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuccessful?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recipientAddress: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetEndpoint: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace deliverProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Delivers an existing proposal to the recipient via XRPC or email channel.
+     * Initiates delivery of a scored proposal via XRPC to the target endpoint.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deliverProposal.Params,
@@ -132,29 +148,31 @@ export namespace deliverProposal {
 }
 
 /**
- * Delivers an existing proposal to the recipient via XRPC or email channel.
+ * Initiates delivery of a scored proposal via XRPC to the target endpoint.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deliveredAt
- * @param {ActionParam.PrimitiveType<"string">} deliveryChannel
  * @param {ActionParam.PrimitiveType<"string">} deliveryId
+ * @param {ActionParam.PrimitiveType<"string">} deliveryStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} deliveryTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuccessful]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [proposalId]
- * @param {ActionParam.PrimitiveType<"string">} recipientAddress
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetEndpoint
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deliverProposal extends ActionDefinition<deliverProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deliverProposal';
-    description: 'Delivers an existing proposal to the recipient via XRPC or email channel.';
+    description: 'Initiates delivery of a scored proposal via XRPC to the target endpoint.';
     displayName: 'Deliver Proposal';
     modifiedEntities: {
       ProposalDelivery: {

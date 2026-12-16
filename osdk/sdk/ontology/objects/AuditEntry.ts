@@ -21,18 +21,22 @@ export namespace AuditEntry {
     | 'actionName'
     | 'actorDid'
     | 'auditId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'entryTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'occurredAt'
-    | 'payloadHash'
+    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'proposalId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditedEntities: BusinessEntity.ObjectSet;
+    readonly businessEntity: $SingleLinkAccessor<BusinessEntity>;
     readonly proposal: $SingleLinkAccessor<MarketingProposal>;
   }
 
@@ -58,6 +62,12 @@ export namespace AuditEntry {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
@@ -67,6 +77,18 @@ export namespace AuditEntry {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntryTimestamp'
+     */
+    readonly entryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +104,27 @@ export namespace AuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'IsApproved'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProposalId'
      */
     readonly proposalId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface AuditEntry extends $ObjectTypeDefinition {
     strictProps: AuditEntry.StrictProps;
     requiredProps: 'auditId';
     apiName: 'AuditEntry';
-    description: 'An immutable audit log entry recording state transitions and actions.';
+    description: 'An immutable audit log entry recording governance actions on proposals.';
     displayName: 'Audit Entry';
     icon: {
       type: 'blueprint';
@@ -148,13 +176,13 @@ export interface AuditEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedEntities: $ObjectMetadata.Link<BusinessEntity, true>;
+      businessEntity: $ObjectMetadata.Link<BusinessEntity, false>;
       proposal: $ObjectMetadata.Link<MarketingProposal, false>;
     };
     pluralDisplayName: '';
@@ -182,6 +210,12 @@ export interface AuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -191,6 +225,18 @@ export interface AuditEntry extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntryTimestamp'
+       */
+      entryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +252,27 @@ export interface AuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'IsApproved'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProposalId'
        */
       proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerBusinessEntity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    annualBudget: {
-      displayName: 'AnnualBudget';
+    budgetAmount: {
+      displayName: 'BudgetAmount';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    auditId: {
-      displayName: 'AuditId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,11 +65,23 @@ export namespace registerBusinessEntity {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,12 @@ export namespace registerBusinessEntity {
   };
 
   /**
-   * Registers a new business entity with industry classification and optional budget.
+   * Registers a new business entity with industry code and optional budget for proposal drafting.
    */
   export interface Params {
-    readonly annualBudget?: ActionParam.PrimitiveType<'double'> | null;
+    readonly budgetAmount?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly auditId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,7 +125,11 @@ export namespace registerBusinessEntity {
 
     readonly industryCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerBusinessEntity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new business entity with industry classification and optional budget.
+     * Registers a new business entity with industry code and optional budget for proposal drafting.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBusinessEntity.Params,
@@ -140,14 +156,14 @@ export namespace registerBusinessEntity {
 }
 
 /**
- * Registers a new business entity with industry classification and optional budget.
+ * Registers a new business entity with industry code and optional budget for proposal drafting.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [annualBudget]
- * @param {ActionParam.PrimitiveType<"string">} [auditId]
+ * @param {ActionParam.PrimitiveType<"double">} [budgetAmount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -155,7 +171,9 @@ export namespace registerBusinessEntity {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} industryCode
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} websiteUrl
@@ -163,7 +181,7 @@ export namespace registerBusinessEntity {
 export interface registerBusinessEntity extends ActionDefinition<registerBusinessEntity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBusinessEntity';
-    description: 'Registers a new business entity with industry classification and optional budget.';
+    description: 'Registers a new business entity with industry code and optional budget for proposal drafting.';
     displayName: 'Register Business Entity';
     modifiedEntities: {
       BusinessEntity: {

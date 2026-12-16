@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MarketingProposal } from './MarketingProposal.js';
 import type { AuditEntry } from './AuditEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,8 +20,8 @@ import type {
 
 export namespace BusinessEntity {
   export type PropertyKeys =
-    | 'annualBudget'
-    | 'auditId'
+    | 'budgetAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,29 +29,33 @@ export namespace BusinessEntity {
     | 'executionMode'
     | 'governanceStatus'
     | 'industryCode'
-    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'websiteUrl';
 
   export interface Links {
-    readonly auditEntry: $SingleLinkAccessor<AuditEntry>;
+    readonly auditEntries: AuditEntry.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly proposals: MarketingProposal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualBudget'
+     *   display name: 'BudgetAmount'
      */
-    readonly annualBudget: $PropType['double'] | undefined;
+    readonly budgetAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +101,21 @@ export namespace BusinessEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +164,7 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
     strictProps: BusinessEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BusinessEntity';
-    description: 'The business for which a marketing proposal is drafted.';
+    description: 'A registered business entity for which web-marketing proposals are drafted.';
     displayName: 'Business Entity';
     icon: {
       type: 'blueprint';
@@ -155,14 +173,16 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntry: $ObjectMetadata.Link<AuditEntry, false>;
+      auditEntries: $ObjectMetadata.Link<AuditEntry, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       proposals: $ObjectMetadata.Link<MarketingProposal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +191,15 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualBudget'
+       *   display name: 'BudgetAmount'
        */
-      annualBudget: $PropertyDef<'double', 'nullable', 'single'>;
+      budgetAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditId'
+       *   display name: 'CanonicalTargetId'
        */
-      auditId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +245,21 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

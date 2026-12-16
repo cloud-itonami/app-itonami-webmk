@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BusinessEntity } from './BusinessEntity.js';
-import type { ProposalDelivery } from './ProposalDelivery.js';
 import type { ProposalScore } from './ProposalScore.js';
+import type { ProposalDelivery } from './ProposalDelivery.js';
 import type { AuditEntry } from './AuditEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,18 +20,19 @@ import type {
 
 export namespace MarketingProposal {
   export type PropertyKeys =
-    | 'budgetAmount'
-    | 'copyDraft'
+    | 'canonicalTargetId'
+    | 'copyText'
     | 'createdAt'
+    | 'draftTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDelivered'
+    | 'ontologyVerificationState'
     | 'proposalId'
-    | 'scoreValue'
-    | 'strategySummary'
-    | 'title'
+    | 'repositoryAnchorId'
+    | 'strategyText'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -46,21 +47,27 @@ export namespace MarketingProposal {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budgetAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CopyDraft'
+     *   display name: 'CopyText'
      */
-    readonly copyDraft: $PropType['string'] | undefined;
+    readonly copyText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DraftTimestamp'
+     */
+    readonly draftTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -94,27 +101,27 @@ export namespace MarketingProposal {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProposalId'
      */
     readonly proposalId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScoreValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scoreValue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StrategySummary'
+     *   display name: 'StrategyText'
      */
-    readonly strategySummary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Title'
-     */
-    readonly title: $PropType['string'] | undefined;
+    readonly strategyText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -166,10 +173,10 @@ export interface MarketingProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       auditEntries: $ObjectMetadata.Link<AuditEntry, true>;
@@ -184,21 +191,27 @@ export interface MarketingProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      budgetAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CopyDraft'
+       *   display name: 'CopyText'
        */
-      copyDraft: $PropertyDef<'string', 'nullable', 'single'>;
+      copyText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DraftTimestamp'
+       */
+      draftTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,27 +245,27 @@ export interface MarketingProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProposalId'
        */
       proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScoreValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      scoreValue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StrategySummary'
+       *   display name: 'StrategyText'
        */
-      strategySummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Title'
-       */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      strategyText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

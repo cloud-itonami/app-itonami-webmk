@@ -17,16 +17,19 @@ import type {
 
 export namespace ProposalScore {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'compositeScore'
     | 'createdAt'
-    | 'creativityScore'
     | 'egressPermitted'
     | 'executionMode'
+    | 'feasibilityScore'
     | 'governanceStatus'
-    | 'overallScore'
+    | 'ontologyVerificationState'
     | 'proposalId'
     | 'relevanceScore'
-    | 'scoredAt'
+    | 'repositoryAnchorId'
     | 'scoreId'
+    | 'scoreTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +41,21 @@ export namespace ProposalScore {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CreativityScore'
+     *   display name: 'CompositeScore'
      */
-    readonly creativityScore: $PropType['double'] | undefined;
+    readonly compositeScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +71,21 @@ export namespace ProposalScore {
     /**
      *   property status: active
      *
+     *   display name: 'FeasibilityScore'
+     */
+    readonly feasibilityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverallScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly overallScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace ProposalScore {
     /**
      *   property status: active
      *
-     *   display name: 'ScoredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scoredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ScoreId'
      */
     readonly scoreId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScoreTimestamp'
+     */
+    readonly scoreTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ProposalScore extends $ObjectTypeDefinition {
     strictProps: ProposalScore.StrictProps;
     requiredProps: 'scoreId';
     apiName: 'ProposalScore';
-    description: 'A scoring result attached to a marketing proposal evaluating quality and fit.';
+    description: 'A scored evaluation of a marketing proposal draft.';
     displayName: 'Proposal Score';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ProposalScore extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       proposal: $ObjectMetadata.Link<MarketingProposal, false>;
@@ -161,15 +182,21 @@ export interface ProposalScore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreativityScore'
+       *   display name: 'CompositeScore'
        */
-      creativityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      compositeScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +212,21 @@ export interface ProposalScore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FeasibilityScore'
+       */
+      feasibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverallScore'
+       *   display name: 'OntologyVerificationState'
        */
-      overallScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface ProposalScore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScoredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      scoredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ScoreId'
        */
       scoreId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScoreTimestamp'
+       */
+      scoreTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

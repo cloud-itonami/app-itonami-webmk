@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scoreProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compositeScore: {
+      displayName: 'CompositeScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    creativityScore: {
-      displayName: 'CreativityScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,17 +41,23 @@ export namespace scoreProposal {
       nullable: false;
       type: 'string';
     };
+    feasibilityScore: {
+      displayName: 'FeasibilityScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    overallScore: {
-      displayName: 'OverallScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     proposalId: {
       displayName: 'ProposalId';
@@ -59,17 +71,23 @@ export namespace scoreProposal {
       nullable: false;
       type: 'double';
     };
-    scoredAt: {
-      displayName: 'ScoredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     scoreId: {
       displayName: 'ScoreId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    scoreTimestamp: {
+      displayName: 'ScoreTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace scoreProposal {
   };
 
   /**
-   * Evaluates and scores a marketing proposal for quality, relevance, and creativity.
+   * Computes a composite quality score for a marketing proposal draft.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly creativityScore: ActionParam.PrimitiveType<'double'>;
+    readonly compositeScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly feasibilityScore: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly overallScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly relevanceScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly scoredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly scoreId: ActionParam.PrimitiveType<'string'>;
+
+    readonly scoreTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace scoreProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates and scores a marketing proposal for quality, relevance, and creativity.
+     * Computes a composite quality score for a marketing proposal draft.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scoreProposal.Params,
@@ -132,29 +156,32 @@ export namespace scoreProposal {
 }
 
 /**
- * Evaluates and scores a marketing proposal for quality, relevance, and creativity.
+ * Computes a composite quality score for a marketing proposal draft.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} compositeScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} creativityScore
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} feasibilityScore
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} overallScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [proposalId]
  * @param {ActionParam.PrimitiveType<"double">} relevanceScore
- * @param {ActionParam.PrimitiveType<"timestamp">} [scoredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} scoreId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [scoreTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface scoreProposal extends ActionDefinition<scoreProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scoreProposal';
-    description: 'Evaluates and scores a marketing proposal for quality, relevance, and creativity.';
+    description: 'Computes a composite quality score for a marketing proposal draft.';
     displayName: 'Score Proposal';
     modifiedEntities: {
       ProposalScore: {

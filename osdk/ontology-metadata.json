@@ -2,7 +2,7 @@
   "actionTypes": {
     "create-proposal": {
       "apiName": "create-proposal",
-      "description": "Drafts a new web-marketing proposal for a given business entity, generating strategy and copy.",
+      "description": "Drafts a web-marketing proposal for a registered business entity including strategy and copy.",
       "displayName": "Create Proposal",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "budgetAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "BudgetAmount",
-          "required": false,
-          "typeClasses": []
-        },
-        "copyDraft": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CopyDraft",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "copyText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CopyText",
           "required": true,
           "typeClasses": []
         },
@@ -35,6 +35,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "draftTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DraftTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -127,6 +136,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "proposalId": {
           "dataType": {
             "type": "string"
@@ -136,30 +154,21 @@
           "required": true,
           "typeClasses": []
         },
-        "scoreValue": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ScoreValue",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "strategySummary": {
+        "strategyText": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StrategySummary",
-          "required": true,
-          "typeClasses": []
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Title",
+          "displayName": "StrategyText",
           "required": true,
           "typeClasses": []
         },
@@ -187,7 +196,7 @@
     },
     "deliver-proposal": {
       "apiName": "deliver-proposal",
-      "description": "Delivers an existing proposal to the recipient via XRPC or email channel.",
+      "description": "Initiates delivery of a scored proposal via XRPC to the target endpoint.",
       "displayName": "Deliver Proposal",
       "operations": [
         {
@@ -196,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -205,30 +223,30 @@
           "required": true,
           "typeClasses": []
         },
-        "deliveredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeliveredAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deliveryChannel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeliveryChannel",
-          "required": true,
-          "typeClasses": []
-        },
         "deliveryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "DeliveryId",
+          "required": true,
+          "typeClasses": []
+        },
+        "deliveryStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeliveryStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "deliveryTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeliveryTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -303,12 +321,12 @@
             }
           }
         },
-        "isSuccessful": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsSuccessful",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -321,12 +339,21 @@
           "required": false,
           "typeClasses": []
         },
-        "recipientAddress": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientAddress",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetEndpoint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetEndpoint",
           "required": true,
           "typeClasses": []
         },
@@ -354,7 +381,7 @@
     },
     "record-audit-entry": {
       "apiName": "record-audit-entry",
-      "description": "Appends an immutable audit log entry for a state transition or action.",
+      "description": "Appends an immutable audit entry recording a governance action on a proposal or entity.",
       "displayName": "Record Audit Entry",
       "operations": [
         {
@@ -390,6 +417,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -405,6 +441,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "entryTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EntryTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -470,21 +524,21 @@
             }
           }
         },
-        "occurredAt": {
+        "isApproved": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "OccurredAt",
-          "required": true,
+          "displayName": "IsApproved",
+          "required": false,
           "typeClasses": []
         },
-        "payloadHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PayloadHash",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -494,6 +548,15 @@
           },
           "description": "",
           "displayName": "ProposalId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -521,7 +584,7 @@
     },
     "register-business-entity": {
       "apiName": "register-business-entity",
-      "description": "Registers a new business entity with industry classification and optional budget.",
+      "description": "Registers a new business entity with industry code and optional budget for proposal drafting.",
       "displayName": "Register Business Entity",
       "operations": [
         {
@@ -530,21 +593,21 @@
         }
       ],
       "parameters": {
-        "annualBudget": {
+        "budgetAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "AnnualBudget",
+          "displayName": "BudgetAmount",
           "required": false,
           "typeClasses": []
         },
-        "auditId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -655,12 +718,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -697,7 +778,7 @@
     },
     "score-proposal": {
       "apiName": "score-proposal",
-      "description": "Evaluates and scores a marketing proposal for quality, relevance, and creativity.",
+      "description": "Computes a composite quality score for a marketing proposal draft.",
       "displayName": "Score Proposal",
       "operations": [
         {
@@ -706,21 +787,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compositeScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CompositeScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "creativityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CreativityScore",
           "required": true,
           "typeClasses": []
         },
@@ -760,6 +850,15 @@
             }
           }
         },
+        "feasibilityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FeasibilityScore",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -795,13 +894,13 @@
             }
           }
         },
-        "overallScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OverallScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "proposalId": {
@@ -822,6 +921,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "scoreId": {
           "dataType": {
             "type": "string"
@@ -831,12 +939,12 @@
           "required": true,
           "typeClasses": []
         },
-        "scoredAt": {
+        "scoreTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ScoredAt",
+          "displayName": "ScoreTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -865,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-webmk under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AuditEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -988,15 +1088,16 @@
           "cardinality": "ONE",
           "displayName": "proposal",
           "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.MarketingProposal.has-audit-entry.AuditEntry",
+          "linkTypeRid": "ri.MarketingProposal.proposal-audit-entries.AuditEntry",
           "objectTypeApiName": "MarketingProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditedEntities",
-          "cardinality": "MANY",
-          "displayName": "auditedEntities",
-          "linkTypeRid": "ri.AuditEntry.audited-by.BusinessEntity",
+          "apiName": "businessEntity",
+          "cardinality": "ONE",
+          "displayName": "businessEntity",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BusinessEntity.entity-audit-entries.AuditEntry",
           "objectTypeApiName": "BusinessEntity",
           "status": "ACTIVE"
         }
@@ -1005,7 +1106,7 @@
         "aliases": [],
         "apiName": "AuditEntry",
         "datasources": [],
-        "description": "An immutable audit log entry recording state transitions and actions.",
+        "description": "An immutable audit log entry recording governance actions on proposals.",
         "displayName": "Audit Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1051,6 +1152,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuditEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1069,6 +1182,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AuditEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AuditEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entryTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EntryTimestamp",
+            "rid": "ri.AuditEntry.entryTimestamp",
             "status": {
               "type": "active"
             },
@@ -1099,24 +1236,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
+          "isApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "OccurredAt",
-            "rid": "ri.AuditEntry.occurredAt",
+            "displayName": "IsApproved",
+            "rid": "ri.AuditEntry.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.AuditEntry.payloadHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuditEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1129,6 +1266,18 @@
             },
             "displayName": "ProposalId",
             "rid": "ri.AuditEntry.proposalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuditEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1169,7 +1318,7 @@
     "BusinessEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1181,17 +1330,34 @@
           "apiName": "proposals",
           "cardinality": "MANY",
           "displayName": "proposals",
-          "linkTypeRid": "ri.BusinessEntity.has-proposal.MarketingProposal",
+          "linkTypeRid": "ri.BusinessEntity.entity-proposals.MarketingProposal",
           "objectTypeApiName": "MarketingProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditEntry",
-          "cardinality": "ONE",
-          "displayName": "auditEntry",
-          "foreignKeyPropertyApiName": "auditId",
-          "linkTypeRid": "ri.AuditEntry.audited-by.BusinessEntity",
+          "apiName": "auditEntries",
+          "cardinality": "MANY",
+          "displayName": "auditEntries",
+          "linkTypeRid": "ri.BusinessEntity.entity-audit-entries.AuditEntry",
           "objectTypeApiName": "AuditEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.webmk-web-marketing-proposal-to-repository-anchor.BusinessEntity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.webmk-web-marketing-proposal-to-canonical-parent.BusinessEntity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1199,7 +1365,7 @@
         "aliases": [],
         "apiName": "BusinessEntity",
         "datasources": [],
-        "description": "The business for which a marketing proposal is drafted.",
+        "description": "A registered business entity for which web-marketing proposals are drafted.",
         "displayName": "Business Entity",
         "icon": {
           "color": "#2D72D2",
@@ -1209,24 +1375,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "annualBudget": {
+          "budgetAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AnnualBudget",
-            "rid": "ri.BusinessEntity.annualBudget",
+            "displayName": "BudgetAmount",
+            "rid": "ri.BusinessEntity.budgetAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuditId",
-            "rid": "ri.BusinessEntity.auditId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BusinessEntity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1317,12 +1483,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.BusinessEntity.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BusinessEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.BusinessEntity.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BusinessEntity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1375,7 +1565,7 @@
     "MarketingProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1388,31 +1578,31 @@
           "cardinality": "ONE",
           "displayName": "businessEntity",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BusinessEntity.has-proposal.MarketingProposal",
+          "linkTypeRid": "ri.BusinessEntity.entity-proposals.MarketingProposal",
           "objectTypeApiName": "BusinessEntity",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "deliveries",
-          "cardinality": "MANY",
-          "displayName": "deliveries",
-          "linkTypeRid": "ri.MarketingProposal.has-delivery.ProposalDelivery",
-          "objectTypeApiName": "ProposalDelivery",
           "status": "ACTIVE"
         },
         {
           "apiName": "scores",
           "cardinality": "MANY",
           "displayName": "scores",
-          "linkTypeRid": "ri.MarketingProposal.has-score.ProposalScore",
+          "linkTypeRid": "ri.MarketingProposal.proposal-scores.ProposalScore",
           "objectTypeApiName": "ProposalScore",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "deliveries",
+          "cardinality": "MANY",
+          "displayName": "deliveries",
+          "linkTypeRid": "ri.MarketingProposal.proposal-deliveries.ProposalDelivery",
+          "objectTypeApiName": "ProposalDelivery",
           "status": "ACTIVE"
         },
         {
           "apiName": "auditEntries",
           "cardinality": "MANY",
           "displayName": "auditEntries",
-          "linkTypeRid": "ri.MarketingProposal.has-audit-entry.AuditEntry",
+          "linkTypeRid": "ri.MarketingProposal.proposal-audit-entries.AuditEntry",
           "objectTypeApiName": "AuditEntry",
           "status": "ACTIVE"
         }
@@ -1431,24 +1621,24 @@
         "pluralDisplayName": "",
         "primaryKey": "proposalId",
         "properties": {
-          "budgetAmount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BudgetAmount",
-            "rid": "ri.MarketingProposal.budgetAmount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketingProposal.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "copyDraft": {
+          "copyText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CopyDraft",
-            "rid": "ri.MarketingProposal.copyDraft",
+            "displayName": "CopyText",
+            "rid": "ri.MarketingProposal.copyText",
             "status": {
               "type": "active"
             },
@@ -1461,6 +1651,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MarketingProposal.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "draftTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DraftTimestamp",
+            "rid": "ri.MarketingProposal.draftTimestamp",
             "status": {
               "type": "active"
             },
@@ -1527,6 +1729,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketingProposal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "proposalId": {
             "dataType": {
               "type": "string"
@@ -1539,36 +1753,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scoreValue": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ScoreValue",
-            "rid": "ri.MarketingProposal.scoreValue",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketingProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "strategySummary": {
+          "strategyText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StrategySummary",
-            "rid": "ri.MarketingProposal.strategySummary",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Title",
-            "rid": "ri.MarketingProposal.title",
+            "displayName": "StrategyText",
+            "rid": "ri.MarketingProposal.strategyText",
             "status": {
               "type": "active"
             },
@@ -1609,7 +1811,7 @@
     "ProposalDelivery": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1622,7 +1824,7 @@
           "cardinality": "ONE",
           "displayName": "proposal",
           "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.MarketingProposal.has-delivery.ProposalDelivery",
+          "linkTypeRid": "ri.MarketingProposal.proposal-deliveries.ProposalDelivery",
           "objectTypeApiName": "MarketingProposal",
           "status": "ACTIVE"
         }
@@ -1631,7 +1833,7 @@
         "aliases": [],
         "apiName": "ProposalDelivery",
         "datasources": [],
-        "description": "A record of a proposal being delivered via XRPC or email.",
+        "description": "A record of a proposal being delivered via XRPC to the target endpoint.",
         "displayName": "Proposal Delivery",
         "icon": {
           "color": "#2D72D2",
@@ -1641,6 +1843,18 @@
         "pluralDisplayName": "",
         "primaryKey": "deliveryId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProposalDelivery.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1653,36 +1867,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deliveredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DeliveredAt",
-            "rid": "ri.ProposalDelivery.deliveredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deliveryChannel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeliveryChannel",
-            "rid": "ri.ProposalDelivery.deliveryChannel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "deliveryId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "DeliveryId",
             "rid": "ri.ProposalDelivery.deliveryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deliveryStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeliveryStatus",
+            "rid": "ri.ProposalDelivery.deliveryStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deliveryTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeliveryTimestamp",
+            "rid": "ri.ProposalDelivery.deliveryTimestamp",
             "status": {
               "type": "active"
             },
@@ -1725,12 +1939,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSuccessful",
-            "rid": "ri.ProposalDelivery.isSuccessful",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProposalDelivery.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1749,12 +1963,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientAddress": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecipientAddress",
-            "rid": "ri.ProposalDelivery.recipientAddress",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProposalDelivery.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetEndpoint": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetEndpoint",
+            "rid": "ri.ProposalDelivery.targetEndpoint",
             "status": {
               "type": "active"
             },
@@ -1795,7 +2021,7 @@
     "ProposalScore": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1808,7 +2034,7 @@
           "cardinality": "ONE",
           "displayName": "proposal",
           "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.MarketingProposal.has-score.ProposalScore",
+          "linkTypeRid": "ri.MarketingProposal.proposal-scores.ProposalScore",
           "objectTypeApiName": "MarketingProposal",
           "status": "ACTIVE"
         }
@@ -1817,7 +2043,7 @@
         "aliases": [],
         "apiName": "ProposalScore",
         "datasources": [],
-        "description": "A scoring result attached to a marketing proposal evaluating quality and fit.",
+        "description": "A scored evaluation of a marketing proposal draft.",
         "displayName": "Proposal Score",
         "icon": {
           "color": "#2D72D2",
@@ -1827,24 +2053,36 @@
         "pluralDisplayName": "",
         "primaryKey": "scoreId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ProposalScore.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProposalScore.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "creativityScore": {
+          "compositeScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CreativityScore",
-            "rid": "ri.ProposalScore.creativityScore",
+            "displayName": "CompositeScore",
+            "rid": "ri.ProposalScore.compositeScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ProposalScore.createdAt",
             "status": {
               "type": "active"
             },
@@ -1875,6 +2113,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "feasibilityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FeasibilityScore",
+            "rid": "ri.ProposalScore.feasibilityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1887,12 +2137,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "overallScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "OverallScore",
-            "rid": "ri.ProposalScore.overallScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProposalScore.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1923,6 +2173,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProposalScore.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "scoreId": {
             "dataType": {
               "type": "string"
@@ -1935,12 +2197,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scoredAt": {
+          "scoreTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ScoredAt",
-            "rid": "ri.ProposalScore.scoredAt",
+            "displayName": "ScoreTimestamp",
+            "rid": "ri.ProposalScore.scoreTimestamp",
             "status": {
               "type": "active"
             },
@@ -1977,54 +2239,176 @@
         "titleProperty": "scoreId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "webmkWebMarketingProposalGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "webmkWebMarketingProposalGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.webmk-web-marketing-proposal-to-repository-anchor.BusinessEntity",
+          "objectTypeApiName": "BusinessEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "webmkWebMarketingProposalDomainItems",
+          "cardinality": "MANY",
+          "displayName": "webmkWebMarketingProposalDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.webmk-web-marketing-proposal-to-canonical-parent.BusinessEntity",
+          "objectTypeApiName": "BusinessEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiWebmk",
-    "description": "Governed ontology for the webmk actor that drafts, scores, stores, and delivers web-marketing proposals for business entities via XRPC.",
-    "displayName": "Web Marketing Proposal Ontology",
+    "description": "Governed ontology for the webmk actor that drafts, scores, and delivers web-marketing proposals for business entities via XRPC.",
+    "displayName": "Web-Marketing Proposal Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-webmk-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

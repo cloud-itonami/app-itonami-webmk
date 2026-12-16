@@ -11,20 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    budgetAmount: {
-      displayName: 'BudgetAmount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    copyDraft: {
-      displayName: 'CopyDraft';
+    copyText: {
+      displayName: 'CopyText';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    draftTimestamp: {
+      displayName: 'DraftTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,26 +65,26 @@ export namespace createProposal {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     proposalId: {
       displayName: 'ProposalId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    scoreValue: {
-      displayName: 'ScoreValue';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
-    };
-    strategySummary: {
-      displayName: 'StrategySummary';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    title: {
-      displayName: 'Title';
+    strategyText: {
+      displayName: 'StrategyText';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,14 +104,16 @@ export namespace createProposal {
   };
 
   /**
-   * Drafts a new web-marketing proposal for a given business entity, generating strategy and copy.
+   * Drafts a web-marketing proposal for a registered business entity including strategy and copy.
    */
   export interface Params {
-    readonly budgetAmount?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly copyDraft: ActionParam.PrimitiveType<'string'>;
+    readonly copyText: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly draftTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -117,13 +125,13 @@ export namespace createProposal {
 
     readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly proposalId: ActionParam.PrimitiveType<'string'>;
 
-    readonly scoreValue?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly strategySummary: ActionParam.PrimitiveType<'string'>;
-
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly strategyText: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace createProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Drafts a new web-marketing proposal for a given business entity, generating strategy and copy.
+     * Drafts a web-marketing proposal for a registered business entity including strategy and copy.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createProposal.Params,
@@ -148,31 +156,32 @@ export namespace createProposal {
 }
 
 /**
- * Drafts a new web-marketing proposal for a given business entity, generating strategy and copy.
+ * Drafts a web-marketing proposal for a registered business entity including strategy and copy.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [budgetAmount]
- * @param {ActionParam.PrimitiveType<"string">} copyDraft
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} copyText
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} draftTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"double">} [scoreValue]
- * @param {ActionParam.PrimitiveType<"string">} strategySummary
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} strategyText
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createProposal extends ActionDefinition<createProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createProposal';
-    description: 'Drafts a new web-marketing proposal for a given business entity, generating strategy and copy.';
+    description: 'Drafts a web-marketing proposal for a registered business entity including strategy and copy.';
     displayName: 'Create Proposal';
     modifiedEntities: {
       MarketingProposal: {

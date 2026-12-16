@@ -17,16 +17,18 @@ import type {
 
 export namespace ProposalDelivery {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deliveredAt'
-    | 'deliveryChannel'
     | 'deliveryId'
+    | 'deliveryStatus'
+    | 'deliveryTimestamp'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuccessful'
+    | 'ontologyVerificationState'
     | 'proposalId'
-    | 'recipientAddress'
+    | 'repositoryAnchorId'
+    | 'targetEndpoint'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,27 +40,33 @@ export namespace ProposalDelivery {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeliveredAt'
-     */
-    readonly deliveredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeliveryChannel'
-     */
-    readonly deliveryChannel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'DeliveryId'
      */
     readonly deliveryId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeliveryStatus'
+     */
+    readonly deliveryStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeliveryTimestamp'
+     */
+    readonly deliveryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +88,9 @@ export namespace ProposalDelivery {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +100,15 @@ export namespace ProposalDelivery {
     /**
      *   property status: active
      *
-     *   display name: 'RecipientAddress'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recipientAddress: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetEndpoint'
+     */
+    readonly targetEndpoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ProposalDelivery extends $ObjectTypeDefinition {
     strictProps: ProposalDelivery.StrictProps;
     requiredProps: 'deliveryId';
     apiName: 'ProposalDelivery';
-    description: 'A record of a proposal being delivered via XRPC or email.';
+    description: 'A record of a proposal being delivered via XRPC to the target endpoint.';
     displayName: 'Proposal Delivery';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ProposalDelivery extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       proposal: $ObjectMetadata.Link<MarketingProposal, false>;
@@ -161,27 +175,33 @@ export interface ProposalDelivery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeliveredAt'
-       */
-      deliveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeliveryChannel'
-       */
-      deliveryChannel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'DeliveryId'
        */
       deliveryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeliveryStatus'
+       */
+      deliveryStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeliveryTimestamp'
+       */
+      deliveryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +223,9 @@ export interface ProposalDelivery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +235,15 @@ export interface ProposalDelivery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecipientAddress'
+       *   display name: 'RepositoryAnchorId'
        */
-      recipientAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetEndpoint'
+       */
+      targetEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
